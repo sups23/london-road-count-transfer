@@ -1,0 +1,2 @@
+site,year,date,direction,category,observed,block,eligible,donor_ids,nearest_m,pool,local,pool_error,local_error,difference,distance_km_band
+46654,2017,2017-06-28,S,PA,8742,269/95,314,28407 17022 36662 7058 56029,720.0694410957876,10226.75,45651.0,1484.75,36909.0,35424.25,0–1
