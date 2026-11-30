@@ -1,0 +1,67 @@
+# Implementation tasks
+
+Does a nearby same-category road improve prediction of a held-out London count point’s 12-hour directional motor-vehicle count? How does the difference vary with distance to an eligible donor?
+
+## Execution and commits
+
+This repository is already initialized on main. Work in task order. Check off a subtask only after verifying its output. Each cohesive implementation, fix or documentation change gets its own commit. Run its acceptance check, inspect git diff, stage named paths, inspect git diff --cached, run git diff --cached --check, commit with an imperative message and confirm git status --short. Include tests and the corresponding checklist update with the feature. Never stage raw downloads or private records. Keep commits local.
+
+## 0. Establish a reproducible workspace
+
+- [ ] Record the interpreter and dependencies, ignore local data and caches, and document the first runnable command.
+- [ ] Start a provenance and contribution record. Distinguish provider checksums from local digests and synthetic inputs from observations. Record actual retrieval dates only after acquisition.
+- [ ] Verify the setup from the repository root. Suggested commit: `chore: establish research workspace`.
+
+## 1. Acquire raw counts
+
+Use the [DfT download](https://roadtraffic.dft.gov.uk/downloads) and [API field guide](https://roadtraffic.dft.gov.uk/api-documentation). Pilot one London year and expand to 2017–2019. Select count point, date, direction, hour, category, coordinates and all motor vehicles. Credit DfT and retain Open Government Licence v3.0 attribution.
+
+- [ ] Select the raw hourly survey product and preserve the provider field names in a schema mapping.
+- [ ] Verify the geographic filter and count dates on a single-year extract before expanding.
+- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `acquire raw counts`.
+
+## 2. Construct outcomes
+
+Require twelve distinct, valid hourly records from 07:00 to 19:00 for each site, date and direction. Audit duplicate rows, direction coding, missing locations and category changes. Test a zero count and an incomplete day. The target measures passages during a survey day.
+
+- [ ] Group by site, date and direction and require the exact 12 hour-start labels 7 through 18.
+- [ ] Produce an exclusion ledger and a hand-calculated total including a valid zero.
+- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `construct outcomes`.
+
+## 3. Hold out space
+
+Work in British National Grid metres. Start with a fixed-origin 2 km grid. Keep all years and directions of each site together and hold out entire blocks. Map blocks and test that no held-out site enters donor selection.
+
+- [ ] Assign a stable projected location per site; flag inconsistent coordinates before grid assignment.
+- [ ] Assert that train and test site IDs are disjoint across years and directions in each fold.
+- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `hold out space`.
+
+## 4. Implement predictions
+
+Within each year and road category, summarize complete directional totals by donor site using the median so repeated surveys do not overweight a site. Compare the median of all eligible donor-site summaries with a distance-weighted median of the five nearest. Use all available when fewer than five exist. For zero distance use only co-located donors. Record unsupported targets separately.
+
+- [ ] Build site summaries only from training blocks and filter by year and category.
+- [ ] Test the zero-distance case, tied distances and no eligible donor; return actual donor counts.
+- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `implement predictions`.
+
+## 5. Measure transfer
+
+Score paired absolute errors on identical targets. Average within site, plot the paired difference by prespecified nearest-donor distance bins and label site counts. Report block-level variation and coverage. Map one example where a close road gives a poor estimate.
+
+- [ ] Export paired errors with site, block and donor distance attached.
+- [ ] Plot site-weighted differences with counts per bin; report missing prediction coverage alongside errors.
+- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `measure transfer`.
+
+## 6. Stress-test scale
+
+Shift the grid origin, increase block size and stratify by road category and year. If proximity helps only in well-sampled categories, qualify the finding. Document survey-day variation and uneven site selection before discussing unsurveyed roads.
+
+- [ ] Rerun the same frozen estimator with a shifted origin and wider blocks.
+- [ ] Compare by category and year and trace one geographically close failure back to its input survey records.
+- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `stress-test scale`.
+
+## 7. Reproduce and release
+
+- [ ] Run fixture checks in CI and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
+- [ ] Open the README with the question, empirical figure and finding. Include units, counts, exclusions and the strongest sensitivity check. Only claim results actually observed.
+- [ ] Update CONTRIBUTIONS.md with Suprav’s decisions and AI assistance; review attribution and code licensing before Suprav publishes. Commit the verified results and documentation.
