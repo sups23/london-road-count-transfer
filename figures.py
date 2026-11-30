@@ -11,6 +11,9 @@ from evaluate import BANDS, RESULTS
 from spatial import block
 
 
+CREDIT = "Source: UK Department for Transport, London raw counts 2017–2019. Open Government Licence v3.0."
+
+
 def read(path):
     with path.open(newline="", encoding="utf-8") as source:
         return list(csv.DictReader(source))
@@ -30,6 +33,7 @@ def make_distance_figure():
     ax.set_xlabel("Additional absolute error from local donors (vehicles per 12 hours)")
     ax.set_title("Local donors had higher average error in every distance band", loc="left", pad=13)
     ax.spines[["right","top"]].set_visible(False)
+    fig.supxlabel(CREDIT, fontsize=8, color="#505b60")
     fig.savefig(RESULTS / "distance.png", dpi=160)
     plt.close(fig)
 
@@ -60,6 +64,7 @@ def make_maps():
         ax.set_aspect("equal",adjustable="datalim")
         ax.set_xlabel("British National Grid easting (km)")
         ax.set_ylabel("Northing (km)")
+    fig.supxlabel(CREDIT, fontsize=8, color="#505b60")
     fig.savefig(RESULTS / "case_map.png",dpi=160)
     plt.close(fig)
 
