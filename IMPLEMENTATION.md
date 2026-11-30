@@ -18,7 +18,7 @@ Use the [DfT download](https://roadtraffic.dft.gov.uk/downloads) and [API field 
 
 - [x] Select the raw hourly survey product and preserve the provider field names in a schema mapping.
 - [x] Verify the geographic filter and count dates on a single-year extract before expanding.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `acquire raw counts`.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `acquire raw counts`.
 
 ## 2. Construct outcomes
 
@@ -32,40 +32,47 @@ Require twelve distinct, valid hourly records from 07:00 to 19:00 for each site,
 
 Work in British National Grid metres. Start with a fixed-origin 2 km grid. Keep all years and directions of each site together and hold out entire blocks. Map blocks and test that no held-out site enters donor selection.
 
-- [ ] Assign a stable projected location per site; flag inconsistent coordinates before grid assignment.
-- [ ] Assert that train and test site IDs are disjoint across years and directions in each fold.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `hold out space`.
+- [x] Assign a stable projected location per site; flag inconsistent coordinates before grid assignment.
+- [x] Assert that train and test site IDs are disjoint across years and directions in each fold.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `hold out space`.
 
 ## 4. Implement predictions
 
 Within each year and road category, summarize complete directional totals by donor site using the median so repeated surveys do not overweight a site. Compare the median of all eligible donor-site summaries with a distance-weighted median of the five nearest. Use all available when fewer than five exist. For zero distance use only co-located donors. Record unsupported targets separately.
 
-- [ ] Build site summaries only from training blocks and filter by year and category.
-- [ ] Test the zero-distance case, tied distances and no eligible donor; return actual donor counts.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `implement predictions`.
+- [x] Build site summaries only from training blocks and filter by year and category.
+- [x] Test the zero-distance case, tied distances and no eligible donor; return actual donor counts.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `implement predictions`.
 
 ## 5. Measure transfer
 
 Score paired absolute errors on identical targets. Average within site, plot the paired difference by prespecified nearest-donor distance bins and label site counts. Report block-level variation and coverage. Map one example where a close road gives a poor estimate.
 
-- [ ] Export paired errors with site, block and donor distance attached.
-- [ ] Plot site-weighted differences with counts per bin; report missing prediction coverage alongside errors.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `measure transfer`.
+- [x] Export paired errors with site, block and donor distance attached.
+- [x] Plot site-weighted differences with counts per bin; report missing prediction coverage alongside errors.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `measure transfer`.
 
 ## 6. Stress-test scale
 
 Shift the grid origin, increase block size and stratify by road category and year. If proximity helps only in well-sampled categories, qualify the finding. Document survey-day variation and uneven site selection before discussing unsurveyed roads.
 
-- [ ] Rerun the same frozen estimator with a shifted origin and wider blocks.
-- [ ] Compare by category and year and trace one geographically close failure back to its input survey records.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `stress-test scale`.
+- [x] Rerun the same frozen estimator with a shifted origin and wider blocks.
+- [x] Compare by category and year and trace one geographically close failure back to its input survey records.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `stress-test scale`.
 
 ## 7. Reproduce and release
 
-- [ ] Run fixture checks in CI and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
-- [ ] Open the README with the question, empirical figure and finding. Include units, counts, exclusions and the strongest sensitivity check. Only claim results actually observed.
-- [ ] Update CONTRIBUTIONS.md with Suprav’s decisions and AI assistance; review attribution and code licensing before Suprav publishes. Commit the verified results and documentation.
+- [x] Configure CI fixture checks, run them locally, and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
+- [x] Open the README with the question, empirical figure and finding. Include units, counts, exclusions and the strongest sensitivity check. Only claim results actually observed.
+- [x] Update CONTRIBUTIONS.md with Suprav’s decisions and AI assistance; review attribution and code licensing before Suprav publishes. Commit the verified results and documentation.
 
 ## Pilot verification
 
-On the pinned 2017 input, `python3 survey_days.py` produced 1,277 complete site-days and zero excluded groups. `python3 -m unittest -v` verified a true zero, a duplicate replacing a missing hour, and a combined direction. The 2018–2019 extension remains pending before the spatial holdout experiment.
+On the pinned 2017 input, `python3 survey_days.py` produced 1,277 complete site-days and zero excluded groups. `python3 -m unittest -v` verified a true zero, a duplicate replacing a missing hour, and a combined direction. The completed study extends the same rules through 2019.
+
+## Full-study verification
+
+- Acquisition and outcomes: all three independently reacquired annual extracts matched their manifests. The survey ledger contained 4,965 complete directional totals and zero rejected groups.
+- Spatial evaluation: `make test` passed eight fixtures, including cross-year site assignment, block exclusion, tied and absent donors, and equal site weighting. `outputs/sites.csv` identifies coordinate and category changes.
+- Predictions and sensitivity: `make reproduce` rebuilt three grid designs, paired target errors, distance bands, year/category and block tables, plus the mapped failure case. The README reports the result and case IDs. Protocol choices are credited in CONTRIBUTIONS.md.
+- Reproduction: a clean clone obtained all three annual extracts, ran the complete pipeline, and reproduced the tracked results byte-for-byte. The final run with the verified cache took 2 seconds. The workflow is configured and its eight tests passed locally. A hosted CI run awaits publication.

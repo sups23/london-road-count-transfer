@@ -29,7 +29,7 @@ From a clean checkout, use CPython 3.11.2, GNU Make, venv and network access to 
 make reproduce
 ```
 
-The command installs pinned plotting dependencies, runs eight fixture tests, fetches and verifies the three annual extracts, and rebuilds the tables and figures. The source CSVs use about 3.4 MB, the Python environment about 197 MB, and generated tables and figures about 1.1 MB. Verified cached inputs are reused. For just the unit tests use `make test`. The CI workflow runs those tests on pushes and pull requests once this repository is published.
+The command installs pinned plotting dependencies, runs eight fixture tests, fetches and verifies the three annual extracts, and rebuilds the tables and figures. The source CSVs use about 3.4 MB, the Python environment about 197 MB, and generated tables and figures about 1.2 MB. A clean clone reproduced the committed figures and tables byte-for-byte. With dependencies installed and all three verified files cached, the final run took 2 seconds. Initial API retrieval depends on network speed. For just the unit tests use `make test`. The CI workflow runs those tests on pushes and pull requests once this repository is published.
 
 Inspect `outputs/primary_predictions.csv` for observed counts, pool and local predictions, nearest distance, donor IDs, and paired errors for every primary-design target. The portable summaries and figures are tracked in `results/`. [Implementation record](IMPLEMENTATION.md) · [Contributions](CONTRIBUTIONS.md)
 
