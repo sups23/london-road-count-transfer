@@ -8,9 +8,9 @@ This repository is already initialized on main. Work in task order. Check off a 
 
 ## 0. Establish a reproducible workspace
 
-- [ ] Record the interpreter and dependencies, ignore local data and caches, and document the first runnable command.
-- [ ] Start a provenance and contribution record. Distinguish provider checksums from local digests and synthetic inputs from observations. Record actual retrieval dates only after acquisition.
-- [ ] Verify the setup from the repository root. Suggested commit: `chore: establish research workspace`.
+- [x] Record the interpreter and dependencies, ignore local data and caches, and document the first runnable command.
+- [x] Start a provenance and contribution record. Distinguish provider checksums from local digests and synthetic inputs from observations. Record actual retrieval dates only after acquisition.
+- [x] Verify the setup from the repository root. Suggested commit: `chore: establish research workspace`.
 
 ## 1. Acquire raw counts
 
