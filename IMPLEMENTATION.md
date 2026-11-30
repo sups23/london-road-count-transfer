@@ -16,8 +16,8 @@ This repository is already initialized on main. Work in task order. Check off a 
 
 Use the [DfT download](https://roadtraffic.dft.gov.uk/downloads) and [API field guide](https://roadtraffic.dft.gov.uk/api-documentation). Pilot one London year and expand to 2017–2019. Select count point, date, direction, hour, category, coordinates and all motor vehicles. Credit DfT and retain Open Government Licence v3.0 attribution.
 
-- [ ] Select the raw hourly survey product and preserve the provider field names in a schema mapping.
-- [ ] Verify the geographic filter and count dates on a single-year extract before expanding.
+- [x] Select the raw hourly survey product and preserve the provider field names in a schema mapping.
+- [x] Verify the geographic filter and count dates on a single-year extract before expanding.
 - [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `acquire raw counts`.
 
 ## 2. Construct outcomes

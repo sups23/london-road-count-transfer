@@ -1,0 +1,13 @@
+{
+  "provider": "UK Department for Transport",
+  "endpoint": "https://roadtraffic.dft.gov.uk/api/raw-counts",
+  "filter": {
+    "region_id": 6,
+    "year": 2017
+  },
+  "retrieved_utc": "2026-11-30T11:52:31.388537+00:00",
+  "rows": 15324,
+  "sha256": "5b14c977f19ecc8f119d0c0b6cd23f55b658ec9e951c3113552321adbe1a23d5",
+  "digest_scope": "locally computed canonical CSV, fields in header order, sorted by source row id, UTF-8 and LF",
+  "licence": "Open Government Licence v3.0"
+}
