@@ -24,9 +24,9 @@ Use the [DfT download](https://roadtraffic.dft.gov.uk/downloads) and [API field 
 
 Require twelve distinct, valid hourly records from 07:00 to 19:00 for each site, date and direction. Audit duplicate rows, direction coding, missing locations and category changes. Test a zero count and an incomplete day. The target measures passages during a survey day.
 
-- [ ] Group by site, date and direction and require the exact 12 hour-start labels 7 through 18.
-- [ ] Produce an exclusion ledger and a hand-calculated total including a valid zero.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `construct outcomes`.
+- [x] Group by site, date and direction and require the exact 12 hour-start labels 7 through 18.
+- [x] Produce an exclusion ledger and a hand-calculated total including a valid zero.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `construct outcomes`.
 
 ## 3. Hold out space
 
@@ -65,3 +65,7 @@ Shift the grid origin, increase block size and stratify by road category and yea
 - [ ] Run fixture checks in CI and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
 - [ ] Open the README with the question, empirical figure and finding. Include units, counts, exclusions and the strongest sensitivity check. Only claim results actually observed.
 - [ ] Update CONTRIBUTIONS.md with Suprav’s decisions and AI assistance; review attribution and code licensing before Suprav publishes. Commit the verified results and documentation.
+
+## Pilot verification
+
+On the pinned 2017 input, `python3 survey_days.py` produced 1,277 complete site-days and zero excluded groups. `python3 -m unittest -v` verified a true zero, a duplicate replacing a missing hour, and a combined direction. The 2018–2019 extension remains pending before the spatial holdout experiment.
